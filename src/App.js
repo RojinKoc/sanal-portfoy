@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Hakkimda from "./pages/Hakkimda";
+import Egitim from "./pages/Egitim";
+import Projeler from "./pages/Projeler";
+import Yetenekler from "./pages/Yetenekler";
+import Iletisim from "./pages/Iletisim";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/hakkimda" element={<Hakkimda />} />
+          <Route path="/egitim" element={<Egitim />} />
+          <Route path="/projeler" element={<Projeler />} />
+          <Route path="/yetenekler" element={<Yetenekler />} />
+          <Route path="/iletisim" element={<Iletisim />} />
+        </Routes>
+      </main>
+      <Footer />
+    </Router>
   );
 }
 
